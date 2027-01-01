@@ -1,5 +1,8 @@
 # appimage-installer
 
+**Project page:** https://github.com/hschepp/appimage-installer ·
+**Deutsche Version:** [README.de.md](README.de.md)
+
 Lightweight AppImage integration for **Linux Mint / Cinnamon** – and any
 gtk-based, systemd-equipped Linux desktop.
 
