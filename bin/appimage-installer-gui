@@ -38,7 +38,7 @@ class InstallerWindow(Gtk.Window):
         self.add(outer)
 
         # --- Drag-&-Drop-Bereich ---
-        tip = (f"Tipp: In den Ordner {INBOX} abgelegte Dateien "
+        tip = ("Tipp: In den Ordner ~/AppImages abgelegte Dateien "
                "werden automatisch installiert.")
         drop_label = Gtk.Label()
         drop_label.set_markup(
