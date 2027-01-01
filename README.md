@@ -79,23 +79,28 @@ download the `.deb` there and install it with
 
 ## Installation via APT repository (GitHub Pages)
 
-Add the repository once – via Software Manager → „System sources" or in the
-terminal:
+The repository is **GPG-signed**. Add it once – via Software Manager →
+„System sources" or in the terminal:
 
 ```bash
-echo "deb [trusted=yes] https://hschepp.github.io/appimage-installer ./" \
+sudo install -dm755 /etc/apt/keyrings
+curl -fsSL https://hschepp.github.io/appimage-installer/appimage-installer-repo-key.asc \
+  | sudo gpg --dearmor -o /etc/apt/keyrings/appimage-installer.gpg
+echo "deb [signed-by=/etc/apt/keyrings/appimage-installer.gpg] https://hschepp.github.io/appimage-installer ./" \
   | sudo tee /etc/apt/sources.list.d/appimage-installer.list
 sudo apt update
 sudo apt install appimage-installer
 ```
 
+Key fingerprint (cross-check with [SECURITY.md](SECURITY.md)):
+`69854F1A A3ADD5E8 E8D64FCB 3E01BE72 D3F99306`
+
 After installation, enable the inbox watcher once per user:
 `systemctl --user enable --now appimage-inbox.path`.
 Updates then arrive via the regular update manager.
 
-Note: the repository is not GPG-signed yet, therefore `[trusted=yes]` is
-required. To publish a new version, bump `VERSION` and run
-`./update-apt-repo.sh`.
+To publish a new version, bump `VERSION` and run `./update-apt-repo.sh`
+(builds, signs and pushes automatically).
 
 ## Usage
 
@@ -170,3 +175,18 @@ Mint/Cinnamon-native.
 ## License
 
 MIT – see [LICENSE](LICENSE).
+
+## Transparency & Security / Transparenz & Sicherheit
+
+- No telemetry, no network access, no root at runtime – full details in
+  [SECURITY.md](SECURITY.md)
+- APT repository GPG-signed (fingerprint above); released `.deb` files carry
+  published SHA256 checksums
+- Developed with AI assistance (Mistral Vibe) – disclosed in
+  [SECURITY.md](SECURITY.md); the entire code is public
+
+Deutsch: Keine Telemetrie, kein Netzwerkzugriff, keine Root-Rechte zur
+Laufzeit – Details in [SECURITY.md](SECURITY.md). APT-Repository
+GPG-signiert, Releases mit SHA256-Prüfsummen. Mit KI-Assistenz (Mistral Vibe)
+entwickelt – offengelegt in [SECURITY.md](SECURITY.md); gesamter Code
+öffentlich.

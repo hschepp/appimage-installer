@@ -84,23 +84,28 @@ als Anhang – dort das `.deb` herunterladen und mit
 
 ## Installation über das APT-Repository (GitHub Pages)
 
-Die Quelle einmalig einbinden – über die Anwendungsverwaltung →
-„Systemquellen" oder im Terminal:
+Das Repository ist **GPG-signiert**. Einmalig einbinden – über die
+Anwendungsverwaltung → „Systemquellen" oder im Terminal:
 
 ```bash
-echo "deb [trusted=yes] https://hschepp.github.io/appimage-installer ./" \
+sudo install -dm755 /etc/apt/keyrings
+curl -fsSL https://hschepp.github.io/appimage-installer/appimage-installer-repo-key.asc \
+  | sudo gpg --dearmor -o /etc/apt/keyrings/appimage-installer.gpg
+echo "deb [signed-by=/etc/apt/keyrings/appimage-installer.gpg] https://hschepp.github.io/appimage-installer ./" \
   | sudo tee /etc/apt/sources.list.d/appimage-installer.list
 sudo apt update
 sudo apt install appimage-installer
 ```
 
+Fingerprint des Schlüssels (Gegenprüfung mit [SECURITY.md](SECURITY.md)):
+`69854F1A A3ADD5E8 E8D64FCB 3E01BE72 D3F99306`
+
 Nach der Installation den Ordner-Wächter einmalig pro Benutzer aktivieren:
 `systemctl --user enable --now appimage-inbox.path`.
 Updates kommen danach über die normale Aktualisierungsverwaltung.
 
-Hinweis: Das Repository ist derzeit nicht GPG-signiert, daher ist
-`[trusted=yes]` nötig. Für eine neue Version: `VERSION` erhöhen und
-`./update-apt-repo.sh` ausführen.
+Für eine neue Version: `VERSION` erhöhen und `./update-apt-repo.sh`
+ausführen (baut, signiert und pusht automatisch).
 
 ## Verwendung
 
@@ -178,3 +183,17 @@ Mint/Cinnamon-nativ.
 ## Lizenz
 
 MIT – siehe [LICENSE](LICENSE).
+
+## Transparenz & Sicherheit
+
+- Keine Telemetrie, kein Netzwerkzugriff, keine Root-Rechte zur Laufzeit –
+  Details in [SECURITY.md](SECURITY.md)
+- APT-Repository GPG-signiert (Fingerprint oben); veröffentlichte
+  `.deb`-Dateien mit SHA256-Prüfsummen in den Release-Notes
+- Mit KI-Assistenz (Mistral Vibe) entwickelt – offengelegt in
+  [SECURITY.md](SECURITY.md); der gesamte Code ist öffentlich
+
+English: No telemetry, no network access, no root at runtime – details in
+[SECURITY.md](SECURITY.md). GPG-signed APT repository, releases with SHA256
+checksums. Developed with AI assistance (Mistral Vibe) – disclosed in
+[SECURITY.md](SECURITY.md); all code public.

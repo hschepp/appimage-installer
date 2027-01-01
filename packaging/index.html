@@ -18,19 +18,27 @@ a{color:#0b5cad}
 Project page: <a href="https://github.com/hschepp/appimage-installer">github.com/hschepp/appimage-installer</a></p>
 
 <h2>Add the repository / Quelle einbinden</h2>
-<pre>echo "deb [trusted=yes] https://hschepp.github.io/appimage-installer ./" | sudo tee /etc/apt/sources.list.d/appimage-installer.list
+<p>The repository is <strong>GPG-signed</strong> / Das Repository ist <strong>GPG-signiert</strong>:</p>
+<pre>sudo install -dm755 /etc/apt/keyrings
+curl -fsSL https://hschepp.github.io/appimage-installer/appimage-installer-repo-key.asc \
+  | sudo gpg --dearmor -o /etc/apt/keyrings/appimage-installer.gpg
+echo "deb [signed-by=/etc/apt/keyrings/appimage-installer.gpg] https://hschepp.github.io/appimage-installer ./" \
+  | sudo tee /etc/apt/sources.list.d/appimage-installer.list
 sudo apt update
 sudo apt install appimage-installer</pre>
+
+<p>Signing key fingerprint / Fingerprint des Signierschlüssels:<br>
+<code>69854F1A A3ADD5E8 E8D64FCB 3E01BE72 D3F99306</code><br>
+Verify it against the project page / Gegenprüfung auf der Projektseite:
+<a href="https://github.com/hschepp/appimage-installer">github.com/hschepp/appimage-installer</a></p>
 
 <p>After installation, enable the inbox watcher once per user:<br>
 Nach der Installation den Ordner-Wächter einmalig pro Benutzer aktivieren:<br>
 <code>systemctl --user enable --now appimage-inbox.path</code></p>
 
-<p>Note / Hinweis: This repository is not GPG-signed yet, therefore
-<code>[trusted=yes]</code> is required. / Das Repository ist derzeit nicht
-GPG-signiert, daher ist <code>[trusted=yes]</code> nötig.</p>
-
 <p>Updates arrive via the regular update manager once the source is added.
 / Updates kommen nach dem Einbinden über die normale Aktualisierungsverwaltung.</p>
+
+<p>Security policy &amp; transparency: <a href="https://github.com/hschepp/appimage-installer/blob/main/SECURITY.md">SECURITY.md</a></p>
 </body>
 </html>
