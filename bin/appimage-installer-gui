@@ -12,6 +12,7 @@ system locale (LANGUAGE/LC_MESSAGES/LANG).
 """
 
 import gettext
+import shutil
 import subprocess
 import threading
 from pathlib import Path
@@ -23,12 +24,18 @@ from gi.repository import Gdk, GLib, Gtk, Pango
 
 HOME = Path.home()
 INSTALLER = HOME / ".local" / "bin" / "appimage-install"
+if not INSTALLER.exists():
+    # Systemweite Installation (.deb): CLI über den PATH finden
+    _which = shutil.which("appimage-install")
+    if _which:
+        INSTALLER = Path(_which)
 INBOX = HOME / "AppImages"
 
 DOMAIN = "appimage-installer"
 _here = Path(__file__).resolve().parent
 _trans = gettext.NullTranslations()
-for _ld in (HOME / ".local" / "share" / "locale", _here.parent / "locale"):
+for _ld in (HOME / ".local" / "share" / "locale", _here.parent / "locale",
+            Path("/usr/share/locale")):
     if gettext.find(DOMAIN, str(_ld)):
         _trans = gettext.translation(DOMAIN, str(_ld), fallback=True)
         break

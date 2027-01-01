@@ -31,7 +31,8 @@ ARCH = platform.machine()
 DOMAIN = "appimage-installer"
 _here = Path(__file__).resolve().parent
 _trans = gettext.NullTranslations()
-for _ld in (HOME / ".local" / "share" / "locale", _here.parent / "locale"):
+for _ld in (HOME / ".local" / "share" / "locale", _here.parent / "locale",
+            Path("/usr/share/locale")):
     if gettext.find(DOMAIN, str(_ld)):
         _trans = gettext.translation(DOMAIN, str(_ld), fallback=True)
         break

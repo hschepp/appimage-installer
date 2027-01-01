@@ -1,0 +1,13 @@
+Package: appimage-installer
+Version: @VERSION@
+Section: utils
+Priority: optional
+Architecture: all
+Maintainer: Hilmar Schepp <309781500+hschepp@users.noreply.github.com>
+Depends: python3 (>= 3.9), python3-gi, gir1.2-gtk-3.0
+Recommends: nemo
+Homepage: https://github.com/hschepp/appimage-installer
+Description: AppImage integration for Linux Mint/Cinnamon
+ Lightweight tool that integrates AppImages into the application menu:
+ GUI with drag & drop, Nemo context menu and a watched inbox folder.
+ Installs per-user files on demand; no root rights needed at runtime.

@@ -51,6 +51,30 @@ cd appimage-installer
 Kein `sudo` nötig – alles wird für den aktuellen Benutzer nach `~/.local`
 und `~/.config` installiert.
 
+## Installation über das .deb-Paket
+
+Das Debian-Paket bauen (keine Root-Rechte, keine zusätzlichen Bau-Werkzeuge
+nötig):
+
+```bash
+./build-deb.sh            # erzeugt ../appimage-installer_<VERSION>_all.deb
+sudo apt install ../appimage-installer_<VERSION>_all.deb
+```
+
+Das Paket installiert die Skripte nach `/usr/bin`, die systemd-User-Units
+nach `/usr/lib/systemd/user`, die Nemo-Aktion nach `/usr/share/nemo/actions`,
+den Desktop-Eintrag nach `/usr/share/applications` und den deutschen Katalog
+nach `/usr/share/locale`. Nach der Installation den Ordner-Wächter einmalig
+pro Benutzer aktivieren:
+
+```bash
+systemctl --user enable --now appimage-inbox.path
+```
+
+Für ein eigenes APT-Repository das `.deb` samt `Packages`-Index
+(`dpkg-scanpackages`) über HTTPS bereitstellen und unter „Systemquellen" in
+der Anwendungsverwaltung eintragen.
+
 ## Verwendung
 
 Drei Wege, ein AppImage zu installieren:

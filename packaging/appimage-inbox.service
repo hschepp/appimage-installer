@@ -1,0 +1,6 @@
+[Unit]
+Description=Install AppImages from the inbox ~/AppImages (system-wide .deb variant)
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/appimage-install-inbox

@@ -1,0 +1,10 @@
+#!/bin/sh
+set -e
+if [ "$1" = "configure" ]; then
+    echo ""
+    echo "appimage-installer installiert."
+    echo "Einmalig PRO BENUTZER den Ordner-Wächter aktivieren:"
+    echo "  systemctl --user enable --now appimage-inbox.path"
+    echo "Danach: AppImages nach ~/AppImages legen oder die GUI 'AppImage Installer' starten."
+fi
+exit 0

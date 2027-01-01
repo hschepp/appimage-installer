@@ -6,9 +6,13 @@ shopt -s nullglob
 LOG="$HOME/.local/share/appimage-install.log"
 FAILED="$HOME/AppImages/Failed"
 
+# CLI finden: erst pro Benutzer (install.sh), dann systemweit (.deb, PATH)
+INSTALLER="$HOME/.local/bin/appimage-install"
+[ -x "$INSTALLER" ] || INSTALLER="$(command -v appimage-install)"
+
 for f in "$HOME"/AppImages/*.AppImage "$HOME"/AppImages/*.appimage; do
     echo "=== $(date -Is) Installing: $f" >> "$LOG"
-    if "$HOME/.local/bin/appimage-install" "$f" >> "$LOG" 2>&1; then
+    if "$INSTALLER" "$f" >> "$LOG" 2>&1; then
         echo "=== OK: $f" >> "$LOG"
     else
         echo "=== ERROR with: $f (moved to $FAILED)" >> "$LOG"
