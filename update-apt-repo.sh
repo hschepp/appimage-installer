@@ -28,7 +28,11 @@ git worktree add "$WT" gh-pages > /dev/null
 cp "$DEB" "$WT/"
 cd "$WT"
 
-# Paketindex + Release-Datei mit Prüfsummen
+# Alte Index-Dateien entfernen, damit sie nicht mitgeprüfsummt werden
+rm -f Release Release.gpg InRelease Packages Packages.gz
+
+# Paketindex + Release-Datei mit Prüfsummen (Release wird außerhalb des
+# gescannten Verzeichnisses geschrieben, damit es sich nicht selbst erfasst)
 dpkg-scanpackages --arch all . /dev/null > Packages
 gzip -9kf Packages
 apt-ftparchive \
@@ -39,8 +43,8 @@ apt-ftparchive \
     -o APT::FTPArchive::Release::Architectures="all" \
     -o APT::FTPArchive::Release::Components="main" \
     -o APT::FTPArchive::Release::Description="AppImage Installer APT repository" \
-    release . > Release.tmp
-mv Release.tmp Release
+    release . > "$ROOT/.Release.tmp"
+mv "$ROOT/.Release.tmp" Release
 
 git add -A
 git commit --quiet -m "APT-Repo: appimage-installer $VERSION"
