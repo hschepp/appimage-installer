@@ -5,10 +5,10 @@ Maintainer: Hilmar Schepp <309781500+hschepp@users.noreply.github.com>
 Depends: python3 (>= 3.9), python3-gi, gir1.2-gtk-3.0
 Recommends: nemo
 Filename: ./appimage-installer_1.0.2_all.deb
-Size: 13518
-MD5sum: 240d0b9a04245b2b608c31195b9e0520
-SHA1: e1fdd1df7ccf3ccff6a872ec973c49899c0356e4
-SHA256: 09bf0e8aa7a034b741eea689a5e2423da8953328f2af2169444ecb1630f6d2aa
+Size: 13512
+MD5sum: 201b5443b3e8df0e5cb95c2e07baa470
+SHA1: 336f2a6ef5c0f08b727d58087ede786466db9fb0
+SHA256: 17dfb6e333595ab02f4ab62374419828f6d3fffbbcc2b8ef3035eb4968d92442
 Section: utils
 Priority: optional
 Homepage: https://github.com/hschepp/appimage-installer

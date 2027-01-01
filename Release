@@ -1,24 +1,20 @@
 Architectures: all
 Codename: stable
 Components: main
-Date: Fri, 01 Jan 2027 18:55:20 +0000
+Date: Fri, 01 Jan 2027 18:55:36 +0000
 Description: AppImage Installer APT repository
 Label: appimage-installer
 Origin: appimage-installer
 Suite: stable
 MD5Sum:
- a07c1b719fb24fb1b547b68ee5f3a96b              780 Packages
- 5d04dd16ec4d669e79e8fa18e3790ca3              546 Packages.gz
- cfc1c7e3c3f919e95fb588def6acb21d             1371 Release
+ 2c15bd67c04be06644e588c93016324d              780 Packages
+ 06b5efc999aa592279e2f7eea960ac50              546 Packages.gz
 SHA1:
- 4f2f41998379c4a101e385c0bca9c838fa1fe517              780 Packages
- 936456c0992a504f4c710332d3df97f0fc1f6047              546 Packages.gz
- 14194d3641fcc094d373ce0e5f59d92e3892c448             1371 Release
+ 6b0f867179d0859933162892f002ab58ccb33edb              780 Packages
+ dc8c3b700b300b63b534b3a219b1255bc84543f2              546 Packages.gz
 SHA256:
- 133919ab9b99f46ded5ad1f30b8f22c10790dec4793216343c9f9d91e524b438              780 Packages
- 8e52c8bfded33ecf9e082317cdff23a15cf35473a977885cf6385ae5b9096e60              546 Packages.gz
- 580ef2f94178051d68cf15e5be61bd90b370bd3a384e7c9b5695b4623a92ba44             1371 Release
+ e253a839d7a1372fb540685e4a2b8f2a1a1a75e96f8128daa799d01ae020232b              780 Packages
+ bcaf1a7c12b73c73ee40b79a3da52753f66606aa7070e4386f1823a1f041cb63              546 Packages.gz
 SHA512:
- 3a6e5104dc130aff6fe9c0cea8448d21120bd5d7b7b85e9a65982040d873d0895e9acb450f98693a12b7b6c381b20fc6722909942355299ad8cb269c883de556              780 Packages
- 566252d0d6ca48d5e2fe10d6cb339f13bbfc0bb42977ee673f363e279d345354f65226eed643807a195cc25004b7e4c0851a834f01286fd1a03478991d912114              546 Packages.gz
- 993ceddcb4ab8626b1968e499d85452e75999961feb2b6e1437f3b0fb698131d0159c6746165cb14ca12a3affb447deda68733ba453cf6694d6ccec12f5a196b             1371 Release
+ acb3ed8b0c97feb46b4da73b4d04011101f4a830ce8cae73296b3fa13096d21ca1d6ca0d0bbb58a3d139d7d4e2e67a7e72f5d967729d60805383e0ea6495b7d5              780 Packages
+ b463bcf08f17cf15a671b62e8ff31191463cfd83ab3daf17afaf7c828cc079181fedc4c8030f503f29f87181af326c18d89680847854aff054daa7073e3d0a8a              546 Packages.gz
