@@ -34,7 +34,7 @@ Python 3 + GTK 3.
 ## Installation
 
 ```bash
-git clone https://github.com/<your-username>/appimage-installer.git
+git clone https://github.com/hschepp/appimage-installer.git
 cd appimage-installer
 ./install.sh
 ```
