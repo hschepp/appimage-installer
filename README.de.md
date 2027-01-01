@@ -82,6 +82,26 @@ Fertige Pakete liegen an den
 als Anhang – dort das `.deb` herunterladen und mit
 `sudo apt install ./appimage-installer_<VERSION>_all.deb` installieren.
 
+## Installation über das APT-Repository (GitHub Pages)
+
+Die Quelle einmalig einbinden – über die Anwendungsverwaltung →
+„Systemquellen" oder im Terminal:
+
+```bash
+echo "deb [trusted=yes] https://hschepp.github.io/appimage-installer ./" \
+  | sudo tee /etc/apt/sources.list.d/appimage-installer.list
+sudo apt update
+sudo apt install appimage-installer
+```
+
+Nach der Installation den Ordner-Wächter einmalig pro Benutzer aktivieren:
+`systemctl --user enable --now appimage-inbox.path`.
+Updates kommen danach über die normale Aktualisierungsverwaltung.
+
+Hinweis: Das Repository ist derzeit nicht GPG-signiert, daher ist
+`[trusted=yes]` nötig. Für eine neue Version: `VERSION` erhöhen und
+`./update-apt-repo.sh` ausführen.
+
 ## Verwendung
 
 Drei Wege, ein AppImage zu installieren:

@@ -77,6 +77,26 @@ Prebuilt packages are attached to the
 download the `.deb` there and install it with
 `sudo apt install ./appimage-installer_<VERSION>_all.deb`.
 
+## Installation via APT repository (GitHub Pages)
+
+Add the repository once – via Software Manager → „System sources" or in the
+terminal:
+
+```bash
+echo "deb [trusted=yes] https://hschepp.github.io/appimage-installer ./" \
+  | sudo tee /etc/apt/sources.list.d/appimage-installer.list
+sudo apt update
+sudo apt install appimage-installer
+```
+
+After installation, enable the inbox watcher once per user:
+`systemctl --user enable --now appimage-inbox.path`.
+Updates then arrive via the regular update manager.
+
+Note: the repository is not GPG-signed yet, therefore `[trusted=yes]` is
+required. To publish a new version, bump `VERSION` and run
+`./update-apt-repo.sh`.
+
 ## Usage
 
 Three ways to install an AppImage:
