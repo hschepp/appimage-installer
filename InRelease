@@ -1,0 +1,30 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA256
+
+Architectures: all
+Codename: stable
+Components: main
+Date: Fri, 01 Jan 2027 18:59:00 +0000
+Description: AppImage Installer APT repository
+Label: appimage-installer
+Origin: appimage-installer
+Suite: stable
+MD5Sum:
+ add221f8ce115e4d47097b410eaf5ab4              780 Packages
+ 468b46d88af472c187c8d33cdbb14ed8              542 Packages.gz
+SHA1:
+ d9761921b956860c5ef6b282628bec2b06b92a51              780 Packages
+ 8f47b42af885e2cced4c48aa16bce86658b5d318              542 Packages.gz
+SHA256:
+ 044f66b5531463cb9a53a150dbf822185c33ae503e602935813d619c55308121              780 Packages
+ 9d094ea85e8e5a0a0d6b70805ee263bfd8224e2e953e53e609e4763168a35131              542 Packages.gz
+SHA512:
+ 08dde8e55b435380984242f2c782bd5a258178182832a9a528b72c6372900595045a36135da5df30c8b7c5aff6fb3cd2307b3a46140f5ad85e20882894f5c796              780 Packages
+ 2907f0bf1dd9a373924d118be3cac6f1ceec9594605172073a599f8e343477d4ee04744d956530f728739b8d8cf642ef772591a10fba03061c503fcec72aeda2              542 Packages.gz
+-----BEGIN PGP SIGNATURE-----
+
+iHUEARYIAB0WIQRphU8ao63V6OjWT8s+Ab5y0/mTBgUCazf3dAAKCRA+Ab5y0/mT
+BnPaAQDkE7v7kzC0uQ6jDuq/rkM705Na5cmh/M//e3LEL5sH7gD/f+36i48sdx5E
+euRgMnCvxHi8I5mQ5lk0IE3Z7muEcwM=
+=6jp+
+-----END PGP SIGNATURE-----

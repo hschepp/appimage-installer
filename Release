@@ -1,20 +1,20 @@
 Architectures: all
 Codename: stable
 Components: main
-Date: Fri, 01 Jan 2027 18:55:36 +0000
+Date: Fri, 01 Jan 2027 18:59:00 +0000
 Description: AppImage Installer APT repository
 Label: appimage-installer
 Origin: appimage-installer
 Suite: stable
 MD5Sum:
- 2c15bd67c04be06644e588c93016324d              780 Packages
- 06b5efc999aa592279e2f7eea960ac50              546 Packages.gz
+ add221f8ce115e4d47097b410eaf5ab4              780 Packages
+ 468b46d88af472c187c8d33cdbb14ed8              542 Packages.gz
 SHA1:
- 6b0f867179d0859933162892f002ab58ccb33edb              780 Packages
- dc8c3b700b300b63b534b3a219b1255bc84543f2              546 Packages.gz
+ d9761921b956860c5ef6b282628bec2b06b92a51              780 Packages
+ 8f47b42af885e2cced4c48aa16bce86658b5d318              542 Packages.gz
 SHA256:
- e253a839d7a1372fb540685e4a2b8f2a1a1a75e96f8128daa799d01ae020232b              780 Packages
- bcaf1a7c12b73c73ee40b79a3da52753f66606aa7070e4386f1823a1f041cb63              546 Packages.gz
+ 044f66b5531463cb9a53a150dbf822185c33ae503e602935813d619c55308121              780 Packages
+ 9d094ea85e8e5a0a0d6b70805ee263bfd8224e2e953e53e609e4763168a35131              542 Packages.gz
 SHA512:
- acb3ed8b0c97feb46b4da73b4d04011101f4a830ce8cae73296b3fa13096d21ca1d6ca0d0bbb58a3d139d7d4e2e67a7e72f5d967729d60805383e0ea6495b7d5              780 Packages
- b463bcf08f17cf15a671b62e8ff31191463cfd83ab3daf17afaf7c828cc079181fedc4c8030f503f29f87181af326c18d89680847854aff054daa7073e3d0a8a              546 Packages.gz
+ 08dde8e55b435380984242f2c782bd5a258178182832a9a528b72c6372900595045a36135da5df30c8b7c5aff6fb3cd2307b3a46140f5ad85e20882894f5c796              780 Packages
+ 2907f0bf1dd9a373924d118be3cac6f1ceec9594605172073a599f8e343477d4ee04744d956530f728739b8d8cf642ef772591a10fba03061c503fcec72aeda2              542 Packages.gz
