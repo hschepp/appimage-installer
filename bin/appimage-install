@@ -1,0 +1,178 @@
+#!/usr/bin/env python3
+"""AppImage-Installer für Linux Mint / Cinnamon.
+
+Integriert ein AppImage in das System:
+  - verschiebt es nach ~/Applications/<Name>-<Version>-<arch>.AppImage
+  - legt einen Eintrag im Anwendungsmenü an (~/.local/share/applications)
+  - installiert die mitgelieferten Icons nach ~/.local/share/icons/hicolor
+
+Aufruf: appimage-install <datei.AppImage> [...]
+"""
+
+import configparser
+import platform
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+HOME = Path.home()
+APPS_DIR = HOME / "Applications"
+DESKTOP_DIR = HOME / ".local" / "share" / "applications"
+ICONS_BASE = HOME / ".local" / "share" / "icons" / "hicolor"
+ARCH = platform.machine()
+
+
+def log(msg):
+    print(msg, flush=True)
+
+
+def fail(msg):
+    print(f"FEHLER: {msg}", file=sys.stderr, flush=True)
+    sys.exit(1)
+
+
+def slug(text):
+    """Menü-/Icon-ID: kleingeschrieben, nur a-z, 0-9 und Bindestrich."""
+    s = re.sub(r"[^A-Za-z0-9]+", "-", text).strip("-").lower()
+    return s or "appimage"
+
+
+def fname(text):
+    """Dateiname: Leerzeichen/Sonderzeichen durch Bindestriche ersetzen."""
+    s = re.sub(r"[^\w.\-]+", "-", text).strip("-")
+    return s or "App"
+
+
+def read_desktop(path):
+    cp = configparser.ConfigParser(
+        interpolation=None, strict=False, allow_no_value=True
+    )
+    cp.optionxform = str  # Groß-/Kleinschreibung der Schlüssel erhalten
+    for enc in ("utf-8", "latin-1"):
+        try:
+            with open(path, encoding=enc) as f:
+                cp.read_file(f)
+            break
+        except UnicodeDecodeError:
+            continue
+    if not cp.has_section("Desktop Entry"):
+        fail(f"{path.name}: kein [Desktop Entry]-Abschnitt gefunden")
+    return cp["Desktop Entry"]
+
+
+def install(src: Path):
+    if not src.is_file():
+        fail(f"Datei nicht gefunden: {src}")
+    if src.suffix.lower() != ".appimage":
+        fail(f"Kein AppImage (Endung .AppImage erwartet): {src.name}")
+
+    # Ausführbar machen, damit das Image sich selbst entpacken kann
+    src.chmod(src.stat().st_mode | 0o111)
+
+    with tempfile.TemporaryDirectory(prefix="appimage-install-") as td:
+        try:
+            subprocess.run(
+                [str(src), "--appimage-extract"],
+                cwd=td, capture_output=True, timeout=180, check=False,
+            )
+        except subprocess.TimeoutExpired:
+            fail(f"{src.name}: Extraktion hat zu lange gedauert")
+
+        root = Path(td) / "squashfs-root"
+        if not root.is_dir():
+            fail(f"{src.name}: Entpacken fehlgeschlagen – kein AppImage Typ 2?")
+
+        desktops = sorted(root.glob("*.desktop"))
+        if not desktops:
+            fail(f"{src.name}: keine Desktop-Datei im Image gefunden")
+        de = read_desktop(desktops[0])
+
+        name = de.get("Name") or src.stem
+        version = de.get("X-AppImage-Version", "")
+        comment = de.get("Comment", "")
+        categories = de.get("Categories", "Utility;")
+        terminal = de.get("Terminal", "false")
+        wmclass = de.get("StartupWMClass", "")
+        exec_orig = de.get("Exec", "")
+        # Platzhalter (%F/%U/...) aus dem ursprünglichen Exec übernommen
+        field = next((c for c in ("%F", "%U", "%f", "%u") if c in exec_orig), "%F")
+
+        appid = slug(name)
+
+        # Zieldatei: ~/Applications/<Name>-<Version>-<arch>.AppImage
+        parts = [fname(name)]
+        if version:
+            parts.append(fname(version))
+        parts.append(ARCH)
+        target = APPS_DIR / ("-".join(parts) + ".AppImage")
+
+        APPS_DIR.mkdir(parents=True, exist_ok=True)
+        if src.resolve() != target.resolve():
+            if target.exists():
+                log(f"Aktualisiere bestehende Installation: {target.name}")
+            shutil.move(str(src), target)
+        target.chmod(0o755)
+
+        # Icons aus dem Image installieren
+        icons_installed = 0
+        for icon in root.glob("usr/share/icons/hicolor/*/apps/*"):
+            if icon.suffix.lower() not in (".png", ".svg", ".svgz"):
+                continue
+            size = icon.parent.parent.name
+            dest_dir = ICONS_BASE / size / "apps"
+            dest_dir.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(icon, dest_dir / f"{appid}{icon.suffix.lower()}")
+            icons_installed += 1
+        if icons_installed == 0:
+            # Fallback: AppImage-Konvention <Name>.png im Wurzelverzeichnis
+            for candidate in list(root.glob("*.png")) + list(root.glob(".DirIcon")):
+                dest_dir = ICONS_BASE / "256x256" / "apps"
+                dest_dir.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(candidate, dest_dir / f"{appid}.png")
+                icons_installed += 1
+                break
+
+        # Desktop-Eintrag für das Anwendungsmenü schreiben
+        lines = [
+            "[Desktop Entry]",
+            "Type=Application",
+            f"Name={name}",
+        ]
+        if comment:
+            lines.append(f"Comment={comment}")
+        lines.append(f'Exec="{target}" {field}')
+        lines.append(f"Icon={appid}")
+        lines.append(f"Terminal={terminal}")
+        lines.append(f"Categories={categories}")
+        if wmclass:
+            lines.append(f"StartupWMClass={wmclass}")
+        if version:
+            lines.append(f"X-AppImage-Version={version}")
+        DESKTOP_DIR.mkdir(parents=True, exist_ok=True)
+        desktop_file = DESKTOP_DIR / f"{appid}.desktop"
+        desktop_file.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    # Caches aktualisieren
+    subprocess.run(["update-desktop-database", str(DESKTOP_DIR)], capture_output=True)
+    subprocess.run(["gtk-update-icon-cache", "-f", "-t", str(ICONS_BASE)],
+                   capture_output=True)
+
+    log(f"Installiert: {name} {version}".rstrip())
+    log(f"  Programm:   {target}")
+    log(f"  Menüeintrag: {desktop_file}")
+    log(f"  Icons:      {icons_installed}")
+
+
+def main():
+    if len(sys.argv) < 2:
+        fail("Aufruf: appimage-install <datei.AppImage> [...]")
+    for arg in sys.argv[1:]:
+        install(Path(arg).expanduser())
+    log("Fertig.")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,94 @@
+# appimage-installer
+
+Lightweight AppImage integration for **Linux Mint / Cinnamon** – and any
+gtk-based, systemd-equipped Linux desktop.
+
+Install AppImages like native apps: application-menu entry, icons, central
+folder. No root rights, no compiled binaries, no dependencies beyond
+Python 3 + GTK 3.
+
+## Features
+
+- **GUI app** („AppImage Installer“): drag & drop AppImages onto a window or
+  pick them with a file dialog, watch the installation log live
+- **Nemo context menu**: right-click any `.AppImage` → „Install as app“
+- **Watch folder**: drop AppImages into `~/AppImages` – a systemd *user* path
+  unit installs them automatically within seconds
+- Reads name, version, comment, categories and icons from the AppImage's
+  embedded desktop file
+- Moves the file to `~/Applications/<Name>-<Version>-<arch>.AppImage`
+  (installing the same app again updates the existing installation)
+- Creates `~/.local/share/applications/<app>.desktop` and installs the
+  bundled hicolor icons (all sizes)
+- Failed installations are moved to `~/AppImages/Fehlgeschlagen`,
+  everything is logged to `~/.local/share/appimage-install.log`
+
+## Requirements
+
+- Linux with systemd user sessions (Linux Mint, Ubuntu, Debian, …)
+- Python 3 with PyGObject + GTK 3 (`python3-gi`, `gir1.2-gtk-3.0`)
+  – preinstalled on Linux Mint
+- [Nemo](https://github.com/linuxmint/nemo) file manager – only for the
+  context-menu integration; GUI and watch folder work without it
+
+## Installation
+
+```bash
+git clone https://github.com/<your-username>/appimage-installer.git
+cd appimage-installer
+./install.sh
+```
+
+No `sudo` needed – everything is installed for the current user into
+`~/.local` and `~/.config`.
+
+## Usage
+
+Three ways to install an AppImage:
+
+1. **GUI**: open „AppImage Installer“ from the application menu, drop an
+   AppImage onto the window (or use „Select file …“) and click „Install“.
+2. **Context menu**: right-click an `.AppImage` in Nemo → „Install as app“.
+3. **Watch folder**: move/copy an `.AppImage` into `~/AppImages` – it is
+   picked up and installed automatically.
+
+All three call the same CLI, which you can also use directly:
+
+```bash
+~/.local/bin/appimage-install ~/Downloads/SomeApp.AppImage
+```
+
+## Uninstall
+
+```bash
+./uninstall.sh
+```
+
+This removes the integration (scripts, menu entries, watcher). Your
+installed AppImages in `~/Applications` are **kept**.
+
+## How it works
+
+`appimage-install` runs the AppImage with `--appimage-extract` in a temporary
+directory, parses the embedded `*.desktop` file (name, `X-AppImage-Version`,
+comment, categories, `StartupWMClass`), then:
+
+1. moves the image to `~/Applications/<Name>-<Version>-<arch>.AppImage`,
+2. writes a menu entry to `~/.local/share/applications/<app>.desktop`,
+3. copies the icons to `~/.local/share/icons/hicolor/<size>/apps/`,
+4. refreshes the desktop and icon caches.
+
+The GUI (`appimage-installer-gui`) is a small GTK 3 front-end that runs the
+same CLI in a background thread and streams its output into a log view.
+
+## Alternatives
+
+If you want update checks and a centralized AppImage library, take a look at
+[Gear Lever](https://github.com/mijorus/gear-lever) or
+[AppImageLauncher](https://github.com/TheAssassin/AppImageLauncher).
+This project deliberately focuses on being small, dependency-free and
+Mint/Cinnamon-native.
+
+## License
+
+MIT – see [LICENSE](LICENSE).

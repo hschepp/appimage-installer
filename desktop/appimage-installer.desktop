@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=AppImage Installer
+Comment=Install AppImages via drag & drop (menu entry + icons)
+Comment[de]=AppImages per Drag & Drop installieren (Menüeintrag + Icons)
+Exec=@HOME@/.local/bin/appimage-installer-gui
+Icon=system-software-install
+Terminal=false
+Categories=System;Utility;
+Keywords=AppImage;install;installer;

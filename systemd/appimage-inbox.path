@@ -1,0 +1,10 @@
+[Unit]
+Description=AppImages-Inbox (~/AppImages) überwachen
+
+[Path]
+PathExistsGlob=%h/AppImages/*.AppImage
+PathExistsGlob=%h/AppImages/*.appimage
+Unit=appimage-inbox.service
+
+[Install]
+WantedBy=default.target

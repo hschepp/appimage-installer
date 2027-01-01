@@ -1,0 +1,6 @@
+[Unit]
+Description=AppImages aus der Inbox ~/AppImages installieren
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/appimage-install-inbox

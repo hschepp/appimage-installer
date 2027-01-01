@@ -1,0 +1,8 @@
+[Nemo Action]
+Name=Install as app
+Name[de]=Als App installieren
+Comment=Move the AppImage to ~/Applications and integrate it into the application menu
+Comment[de]=AppImage nach ~/Applications verschieben und ins Anwendungsmenü integrieren
+Exec=@HOME@/.local/bin/appimage-install %F
+Selection=any
+Extensions=appimage;AppImage;
