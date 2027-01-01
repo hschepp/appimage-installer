@@ -1,16 +1,17 @@
 #!/bin/bash
-# Installiert alle AppImages, die in ~/AppImages liegen.
-# Wird vom systemd-User-Pfadwächter appimage-inbox.path aufgerufen.
+# Installs all AppImages found in ~/AppImages.
+# Called by the systemd user path unit appimage-inbox.path.
+# Log lines are English on purpose (diagnostic log file).
 shopt -s nullglob
 LOG="$HOME/.local/share/appimage-install.log"
-FAILED="$HOME/AppImages/Fehlgeschlagen"
+FAILED="$HOME/AppImages/Failed"
 
 for f in "$HOME"/AppImages/*.AppImage "$HOME"/AppImages/*.appimage; do
-    echo "=== $(date -Is) Installiere: $f" >> "$LOG"
+    echo "=== $(date -Is) Installing: $f" >> "$LOG"
     if "$HOME/.local/bin/appimage-install" "$f" >> "$LOG" 2>&1; then
         echo "=== OK: $f" >> "$LOG"
     else
-        echo "=== FEHLER bei: $f (verschoben nach $FAILED)" >> "$LOG"
+        echo "=== ERROR with: $f (moved to $FAILED)" >> "$LOG"
         mkdir -p "$FAILED"
         mv "$f" "$FAILED/" 2>/dev/null
     fi

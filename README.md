@@ -20,8 +20,10 @@ Python 3 + GTK 3.
   (installing the same app again updates the existing installation)
 - Creates `~/.local/share/applications/<app>.desktop` and installs the
   bundled hicolor icons (all sizes)
-- Failed installations are moved to `~/AppImages/Fehlgeschlagen`,
+- Failed installations are moved to `~/AppImages/Failed`,
   everything is logged to `~/.local/share/appimage-install.log`
+- **Translatable UI** (gettext): English and German ship with the app;
+  the language follows the system locale automatically
 
 ## Requirements
 
@@ -80,6 +82,29 @@ comment, categories, `StartupWMClass`), then:
 
 The GUI (`appimage-installer-gui`) is a small GTK 3 front-end that runs the
 same CLI in a background thread and streams its output into a log view.
+
+## Translations
+
+The UI texts of the CLI and the GUI are extracted with `xgettext` into
+`locale/appimage-installer.pot`. Translations live in
+`locale/<lang>/LC_MESSAGES/appimage-installer.po`, compiled to `.mo` with
+`msgfmt`; `install.sh` installs them to `~/.local/share/locale`.
+The language is chosen automatically from the system locale
+(`LANGUAGE`/`LC_MESSAGES`/`LANG`) – override it per call, e.g.:
+
+```bash
+LANGUAGE=en ~/.local/bin/appimage-install ~/Downloads/SomeApp.AppImage
+```
+
+Currently shipped: **English** (source strings) and **German**
+(`locale/de`). To add a language, copy the `.pot` to
+`locale/<lang>/LC_MESSAGES/appimage-installer.po`, translate the `msgstr`
+entries and compile:
+
+```bash
+msgfmt --check -o locale/<lang>/LC_MESSAGES/appimage-installer.mo \
+  locale/<lang>/LC_MESSAGES/appimage-installer.po
+```
 
 ## Alternatives
 

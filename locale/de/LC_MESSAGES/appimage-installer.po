@@ -1,0 +1,160 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: appimage-installer 1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/hschepp/appimage-installer/issues\n"
+"POT-Creation-Date: 2027-01-01 20:00+0100\n"
+"PO-Revision-Date: 2027-01-01 20:00+0100\n"
+"Last-Translator: Hilmar Schepp\n"
+"Language-Team: German\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+# German translation for appimage-installer.
+# Copyright (C) 2027 Hilmar Schepp
+# This file is distributed under the same license as the appimage-installer package.
+#
+
+#: bin/appimage-install:46 bin/appimage-installer-gui:210
+#, python-brace-format
+msgid "Error: {msg}"
+msgstr "Fehler: {msg}"
+
+#: bin/appimage-install:75
+#, python-brace-format
+msgid "{name}: no [Desktop Entry] section found"
+msgstr "{name}: kein [Desktop Entry]-Abschnitt gefunden"
+
+#: bin/appimage-install:81
+#, python-brace-format
+msgid "File not found: {path}"
+msgstr "Datei nicht gefunden: {path}"
+
+#: bin/appimage-install:83
+#, python-brace-format
+msgid "Not an AppImage (expected .AppImage extension): {name}"
+msgstr "Kein AppImage (Endung .AppImage erwartet): {name}"
+
+#: bin/appimage-install:96
+#, python-brace-format
+msgid "{name}: extraction timed out"
+msgstr "{name}: Extraktion hat zu lange gedauert"
+
+#: bin/appimage-install:100
+#, python-brace-format
+msgid "{name}: extraction failed – not a type 2 AppImage?"
+msgstr "{name}: Entpacken fehlgeschlagen – kein AppImage Typ 2?"
+
+#: bin/appimage-install:105
+#, python-brace-format
+msgid "{name}: no desktop file found in the image"
+msgstr "{name}: keine Desktop-Datei im Image gefunden"
+
+#: bin/appimage-install:131
+#, python-brace-format
+msgid "Updating existing installation: {name}"
+msgstr "Aktualisiere bestehende Installation: {name}"
+
+#: bin/appimage-install:180
+#, python-brace-format
+msgid "Installed: {name} {version}"
+msgstr "Installiert: {name} {version}"
+
+#: bin/appimage-install:181
+#, python-brace-format
+msgid "  Program:   {target}"
+msgstr "  Programm:   {target}"
+
+#: bin/appimage-install:182
+#, python-brace-format
+msgid "  Menu entry: {file}"
+msgstr "  Menüeintrag: {file}"
+
+#: bin/appimage-install:183
+#, python-brace-format
+msgid "  Icons:      {count}"
+msgstr "  Icons:      {count}"
+
+#: bin/appimage-install:188
+msgid "Usage: appimage-install <file.AppImage> [...]"
+msgstr "Aufruf: appimage-install <datei.AppImage> [...]"
+
+#: bin/appimage-install:191
+msgid "Done."
+msgstr "Fertig."
+
+#: bin/appimage-installer-gui:55
+msgid "Tip: Files placed in the folder ~/AppImages are installed automatically."
+msgstr "Tipp: In den Ordner ~/AppImages abgelegte Dateien werden automatisch installiert."
+
+#: bin/appimage-installer-gui:59
+msgid "<b>Drop AppImages here</b>\nor select a file below\n\n"
+msgstr "<b>AppImage hierher ziehen</b>\noder unten eine Datei auswählen\n\n"
+
+#: bin/appimage-installer-gui:79
+msgid "Select file …"
+msgstr "Datei auswählen …"
+
+#: bin/appimage-installer-gui:83
+msgid "Install"
+msgstr "Installieren"
+
+#: bin/appimage-installer-gui:89
+msgid "Clear list"
+msgstr "Liste leeren"
+
+#: bin/appimage-installer-gui:93
+msgid "Open inbox"
+msgstr "Inbox öffnen"
+
+#: bin/appimage-installer-gui:98
+msgid "Queue:"
+msgstr "Warteliste:"
+
+#: bin/appimage-installer-gui:107
+msgid "Log:"
+msgstr "Protokoll:"
+
+#: bin/appimage-installer-gui:122 bin/appimage-installer-gui:143
+msgid "Ready."
+msgstr "Bereit."
+
+#: bin/appimage-installer-gui:142
+#, python-brace-format
+msgid "{n} file(s) ready."
+msgstr "{n} Datei(en) bereit."
+
+#: bin/appimage-installer-gui:164
+msgid "Select an AppImage"
+msgstr "AppImage auswählen"
+
+#: bin/appimage-installer-gui:165
+msgid "_Open"
+msgstr "_Öffnen"
+
+#: bin/appimage-installer-gui:165
+msgid "_Cancel"
+msgstr "_Abbrechen"
+
+#: bin/appimage-installer-gui:169
+msgid "AppImages"
+msgstr "AppImages"
+
+#: bin/appimage-installer-gui:188
+msgid "Installing …"
+msgstr "Installiere …"
+
+#: bin/appimage-installer-gui:197
+#, python-brace-format
+msgid "Installing: {name} …"
+msgstr "Installiere: {name} …"
+
+#: bin/appimage-installer-gui:229
+#, python-brace-format
+msgid "Done: {ok} installed, {failed} failed (see log)."
+msgstr "Fertig: {ok} installiert, {failed} fehlgeschlagen (siehe Protokoll)."
+
+#: bin/appimage-installer-gui:234
+#, python-brace-format
+msgid "Done: {ok} AppImage(s) installed."
+msgstr "Fertig: {ok} AppImage(s) installiert."

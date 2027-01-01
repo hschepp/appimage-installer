@@ -1,15 +1,19 @@
 #!/usr/bin/env python3
-"""AppImage-Installer für Linux Mint / Cinnamon.
+"""AppImage installer for Linux Mint / Cinnamon.
 
-Integriert ein AppImage in das System:
-  - verschiebt es nach ~/Applications/<Name>-<Version>-<arch>.AppImage
-  - legt einen Eintrag im Anwendungsmenü an (~/.local/share/applications)
-  - installiert die mitgelieferten Icons nach ~/.local/share/icons/hicolor
+Integrates an AppImage into the system:
+  - moves it to ~/Applications/<Name>-<Version>-<arch>.AppImage
+  - creates a menu entry (~/.local/share/applications)
+  - installs the bundled icons to ~/.local/share/icons/hicolor
 
-Aufruf: appimage-install <datei.AppImage> [...]
+Usage: appimage-install <file.AppImage> [...]
+
+UI texts are translatable via gettext (English source strings,
+German translation ships in locale/de).
 """
 
 import configparser
+import gettext
 import platform
 import re
 import shutil
@@ -24,24 +28,33 @@ DESKTOP_DIR = HOME / ".local" / "share" / "applications"
 ICONS_BASE = HOME / ".local" / "share" / "icons" / "hicolor"
 ARCH = platform.machine()
 
+DOMAIN = "appimage-installer"
+_here = Path(__file__).resolve().parent
+_trans = gettext.NullTranslations()
+for _ld in (HOME / ".local" / "share" / "locale", _here.parent / "locale"):
+    if gettext.find(DOMAIN, str(_ld)):
+        _trans = gettext.translation(DOMAIN, str(_ld), fallback=True)
+        break
+_ = _trans.gettext
+
 
 def log(msg):
     print(msg, flush=True)
 
 
 def fail(msg):
-    print(f"FEHLER: {msg}", file=sys.stderr, flush=True)
+    print(_("Error: {msg}").format(msg=msg), file=sys.stderr, flush=True)
     sys.exit(1)
 
 
 def slug(text):
-    """Menü-/Icon-ID: kleingeschrieben, nur a-z, 0-9 und Bindestrich."""
+    """Menu/icon ID: lowercase, only a-z, 0-9 and dash."""
     s = re.sub(r"[^A-Za-z0-9]+", "-", text).strip("-").lower()
     return s or "appimage"
 
 
 def fname(text):
-    """Dateiname: Leerzeichen/Sonderzeichen durch Bindestriche ersetzen."""
+    """Filename: replace spaces/special chars with dashes."""
     s = re.sub(r"[^\w.\-]+", "-", text).strip("-")
     return s or "App"
 
@@ -50,7 +63,7 @@ def read_desktop(path):
     cp = configparser.ConfigParser(
         interpolation=None, strict=False, allow_no_value=True
     )
-    cp.optionxform = str  # Groß-/Kleinschreibung der Schlüssel erhalten
+    cp.optionxform = str  # keep key case
     for enc in ("utf-8", "latin-1"):
         try:
             with open(path, encoding=enc) as f:
@@ -59,17 +72,18 @@ def read_desktop(path):
         except UnicodeDecodeError:
             continue
     if not cp.has_section("Desktop Entry"):
-        fail(f"{path.name}: kein [Desktop Entry]-Abschnitt gefunden")
+        fail(_("{name}: no [Desktop Entry] section found").format(name=path.name))
     return cp["Desktop Entry"]
 
 
 def install(src: Path):
     if not src.is_file():
-        fail(f"Datei nicht gefunden: {src}")
+        fail(_("File not found: {path}").format(path=src))
     if src.suffix.lower() != ".appimage":
-        fail(f"Kein AppImage (Endung .AppImage erwartet): {src.name}")
+        fail(_("Not an AppImage (expected .AppImage extension): {name}").format(
+            name=src.name))
 
-    # Ausführbar machen, damit das Image sich selbst entpacken kann
+    # Make executable so the image can extract itself
     src.chmod(src.stat().st_mode | 0o111)
 
     with tempfile.TemporaryDirectory(prefix="appimage-install-") as td:
@@ -79,15 +93,17 @@ def install(src: Path):
                 cwd=td, capture_output=True, timeout=180, check=False,
             )
         except subprocess.TimeoutExpired:
-            fail(f"{src.name}: Extraktion hat zu lange gedauert")
+            fail(_("{name}: extraction timed out").format(name=src.name))
 
         root = Path(td) / "squashfs-root"
         if not root.is_dir():
-            fail(f"{src.name}: Entpacken fehlgeschlagen – kein AppImage Typ 2?")
+            fail(_("{name}: extraction failed – not a type 2 AppImage?").format(
+                name=src.name))
 
         desktops = sorted(root.glob("*.desktop"))
         if not desktops:
-            fail(f"{src.name}: keine Desktop-Datei im Image gefunden")
+            fail(_("{name}: no desktop file found in the image").format(
+                name=src.name))
         de = read_desktop(desktops[0])
 
         name = de.get("Name") or src.stem
@@ -97,12 +113,12 @@ def install(src: Path):
         terminal = de.get("Terminal", "false")
         wmclass = de.get("StartupWMClass", "")
         exec_orig = de.get("Exec", "")
-        # Platzhalter (%F/%U/...) aus dem ursprünglichen Exec übernommen
+        # Keep field codes (%F/%U/...) from the original Exec line
         field = next((c for c in ("%F", "%U", "%f", "%u") if c in exec_orig), "%F")
 
         appid = slug(name)
 
-        # Zieldatei: ~/Applications/<Name>-<Version>-<arch>.AppImage
+        # Target file: ~/Applications/<Name>-<Version>-<arch>.AppImage
         parts = [fname(name)]
         if version:
             parts.append(fname(version))
@@ -112,11 +128,12 @@ def install(src: Path):
         APPS_DIR.mkdir(parents=True, exist_ok=True)
         if src.resolve() != target.resolve():
             if target.exists():
-                log(f"Aktualisiere bestehende Installation: {target.name}")
+                log(_("Updating existing installation: {name}").format(
+                    name=target.name))
             shutil.move(str(src), target)
         target.chmod(0o755)
 
-        # Icons aus dem Image installieren
+        # Install icons from the image
         icons_installed = 0
         for icon in root.glob("usr/share/icons/hicolor/*/apps/*"):
             if icon.suffix.lower() not in (".png", ".svg", ".svgz"):
@@ -127,7 +144,7 @@ def install(src: Path):
             shutil.copy2(icon, dest_dir / f"{appid}{icon.suffix.lower()}")
             icons_installed += 1
         if icons_installed == 0:
-            # Fallback: AppImage-Konvention <Name>.png im Wurzelverzeichnis
+            # Fallback: AppImage convention <Name>.png in the root directory
             for candidate in list(root.glob("*.png")) + list(root.glob(".DirIcon")):
                 dest_dir = ICONS_BASE / "256x256" / "apps"
                 dest_dir.mkdir(parents=True, exist_ok=True)
@@ -135,7 +152,7 @@ def install(src: Path):
                 icons_installed += 1
                 break
 
-        # Desktop-Eintrag für das Anwendungsmenü schreiben
+        # Write the menu entry
         lines = [
             "[Desktop Entry]",
             "Type=Application",
@@ -155,23 +172,23 @@ def install(src: Path):
         desktop_file = DESKTOP_DIR / f"{appid}.desktop"
         desktop_file.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-    # Caches aktualisieren
+    # Refresh caches
     subprocess.run(["update-desktop-database", str(DESKTOP_DIR)], capture_output=True)
     subprocess.run(["gtk-update-icon-cache", "-f", "-t", str(ICONS_BASE)],
                    capture_output=True)
 
-    log(f"Installiert: {name} {version}".rstrip())
-    log(f"  Programm:   {target}")
-    log(f"  Menüeintrag: {desktop_file}")
-    log(f"  Icons:      {icons_installed}")
+    log(_("Installed: {name} {version}").format(name=name, version=version).rstrip())
+    log(_("  Program:   {target}").format(target=target))
+    log(_("  Menu entry: {file}").format(file=desktop_file))
+    log(_("  Icons:      {count}").format(count=icons_installed))
 
 
 def main():
     if len(sys.argv) < 2:
-        fail("Aufruf: appimage-install <datei.AppImage> [...]")
+        fail(_("Usage: appimage-install <file.AppImage> [...]"))
     for arg in sys.argv[1:]:
         install(Path(arg).expanduser())
-    log("Fertig.")
+    log(_("Done."))
 
 
 if __name__ == "__main__":

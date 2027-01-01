@@ -1,24 +1,38 @@
 #!/usr/bin/env python3
-"""AppImage Installer – kleine GUI für ~/.local/bin/appimage-install.
+"""AppImage Installer – small GUI for ~/.local/bin/appimage-install.
 
-Linux Mint / Cinnamon (GTK3). AppImages per Drag & Drop oder Dateidialog
-aussuchen und mit einem Klick installieren (Menüeintrag + Icons).
-Die eigentliche Installation erledigt weiterhin das Skript
-~/.local/bin/appimage-install; diese App ist nur die Oberfläche.
+Linux Mint / Cinnamon (GTK3). Pick AppImages via drag & drop or file
+dialog and install them with one click (menu entry + icons).
+The actual installation is done by ~/.local/bin/appimage-install;
+this app is only the front-end.
+
+UI texts are translatable via gettext (English source strings,
+German translation ships in locale/de). The language follows the
+system locale (LANGUAGE/LC_MESSAGES/LANG).
 """
 
+import gettext
 import subprocess
 import threading
 from pathlib import Path
 
 import gi
 gi.require_version("Gtk", "3.0")
-gi.require_version("Gdk", "3.0")  # ohne diese Zeile lädt PyGObject Gdk 4.0 → Konflikt
+gi.require_version("Gdk", "3.0")  # without this, PyGObject loads Gdk 4.0 → conflict
 from gi.repository import Gdk, GLib, Gtk, Pango
 
 HOME = Path.home()
 INSTALLER = HOME / ".local" / "bin" / "appimage-install"
 INBOX = HOME / "AppImages"
+
+DOMAIN = "appimage-installer"
+_here = Path(__file__).resolve().parent
+_trans = gettext.NullTranslations()
+for _ld in (HOME / ".local" / "share" / "locale", _here.parent / "locale"):
+    if gettext.find(DOMAIN, str(_ld)):
+        _trans = gettext.translation(DOMAIN, str(_ld), fallback=True)
+        break
+_ = _trans.gettext
 
 
 def is_appimage(path):
@@ -37,13 +51,13 @@ class InstallerWindow(Gtk.Window):
         outer = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
         self.add(outer)
 
-        # --- Drag-&-Drop-Bereich ---
-        tip = ("Tipp: In den Ordner ~/AppImages abgelegte Dateien "
-               "werden automatisch installiert.")
+        # --- Drag & drop area ---
+        tip = _("Tip: Files placed in the folder ~/AppImages "
+                "are installed automatically.")
         drop_label = Gtk.Label()
         drop_label.set_markup(
-            "<b>AppImage hierher ziehen</b>\n"
-            "oder unten eine Datei auswählen\n\n"
+            _("<b>Drop AppImages here</b>\n"
+              "or select a file below\n\n")
             + GLib.markup_escape_text(tip)
         )
         drop_label.set_justify(Gtk.Justification.CENTER)
@@ -58,30 +72,30 @@ class InstallerWindow(Gtk.Window):
         eventbox.drag_dest_set(Gtk.DestDefaults.ALL, targets, Gdk.DragAction.COPY)
         eventbox.connect("drag-data-received", self.on_drag_data)
 
-        # --- Button-Leiste ---
+        # --- Button bar ---
         buttons = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
         outer.pack_start(buttons, False, False, 0)
 
-        self.btn_pick = Gtk.Button(label="Datei auswählen …")
+        self.btn_pick = Gtk.Button(label=_("Select file …"))
         self.btn_pick.connect("clicked", self.on_pick)
         buttons.pack_start(self.btn_pick, False, False, 0)
 
-        self.btn_install = Gtk.Button(label="Installieren")
+        self.btn_install = Gtk.Button(label=_("Install"))
         self.btn_install.get_style_context().add_class("suggested-action")
         self.btn_install.set_sensitive(False)
         self.btn_install.connect("clicked", self.on_install)
         buttons.pack_start(self.btn_install, False, False, 0)
 
-        btn_clear = Gtk.Button(label="Liste leeren")
+        btn_clear = Gtk.Button(label=_("Clear list"))
         btn_clear.connect("clicked", lambda b: self.set_queue([]))
         buttons.pack_start(btn_clear, False, False, 0)
 
-        btn_inbox = Gtk.Button(label="Inbox öffnen")
+        btn_inbox = Gtk.Button(label=_("Open inbox"))
         btn_inbox.connect("clicked", self.on_open_inbox)
         buttons.pack_end(btn_inbox, False, False, 0)
 
-        # --- Warteliste ---
-        outer.pack_start(Gtk.Label(label="Warteliste:", xalign=0), False, False, 0)
+        # --- Queue ---
+        outer.pack_start(Gtk.Label(label=_("Queue:"), xalign=0), False, False, 0)
         self.listbox = Gtk.ListBox()
         self.listbox.set_selection_mode(Gtk.SelectionMode.NONE)
         scroll_list = Gtk.ScrolledWindow()
@@ -89,8 +103,8 @@ class InstallerWindow(Gtk.Window):
         scroll_list.add(self.listbox)
         outer.pack_start(scroll_list, False, False, 0)
 
-        # --- Protokoll ---
-        outer.pack_start(Gtk.Label(label="Protokoll:", xalign=0), False, False, 0)
+        # --- Log ---
+        outer.pack_start(Gtk.Label(label=_("Log:"), xalign=0), False, False, 0)
         self.log_view = Gtk.TextView()
         self.log_view.set_editable(False)
         self.log_view.set_cursor_visible(False)
@@ -104,13 +118,13 @@ class InstallerWindow(Gtk.Window):
         scroll_log.add(self.log_view)
         outer.pack_start(scroll_log, True, True, 0)
 
-        # --- Statuszeile ---
-        self.status = Gtk.Label(label="Bereit.", xalign=0)
+        # --- Status line ---
+        self.status = Gtk.Label(label=_("Ready."), xalign=0)
         outer.pack_start(self.status, False, False, 0)
 
         self.show_all()
 
-    # ----- Warteliste -----
+    # ----- Queue -----
 
     def set_queue(self, paths):
         self.queue = [p for p in paths if is_appimage(p)]
@@ -125,7 +139,8 @@ class InstallerWindow(Gtk.Window):
         self.listbox.show_all()
         self.btn_install.set_sensitive(bool(self.queue) and not self.running)
         self.status.set_text(
-            f"{len(self.queue)} Datei(en) bereit." if self.queue else "Bereit."
+            _("{n} file(s) ready.").format(n=len(self.queue))
+            if self.queue else _("Ready.")
         )
 
     def add_files(self, paths):
@@ -133,7 +148,7 @@ class InstallerWindow(Gtk.Window):
         if new:
             self.set_queue(self.queue + new)
 
-    # ----- Ereignisse -----
+    # ----- Events -----
 
     def on_drag_data(self, widget, context, x, y, data, info, time):
         paths = []
@@ -146,12 +161,12 @@ class InstallerWindow(Gtk.Window):
 
     def on_pick(self, button):
         dlg = Gtk.FileChooserNative.new(
-            "AppImage auswählen", self, Gtk.FileChooserAction.OPEN,
-            "_Öffnen", "_Abbrechen",
+            _("Select an AppImage"), self, Gtk.FileChooserAction.OPEN,
+            _("_Open"), _("_Cancel"),
         )
         dlg.set_select_multiple(True)
         filt = Gtk.FileFilter()
-        filt.set_name("AppImages")
+        filt.set_name(_("AppImages"))
         filt.add_pattern("*.AppImage")
         filt.add_pattern("*.appimage")
         dlg.add_filter(filt)
@@ -170,16 +185,16 @@ class InstallerWindow(Gtk.Window):
         self.running = True
         self.btn_install.set_sensitive(False)
         self.btn_pick.set_sensitive(False)
-        self.status.set_text("Installiere …")
+        self.status.set_text(_("Installing …"))
         threading.Thread(target=self._worker, args=(todo,), daemon=True).start()
 
-    # ----- Installation (Hintergrundthread) -----
+    # ----- Installation (background thread) -----
 
     def _worker(self, paths):
         results = []
         for path in paths:
             GLib.idle_add(self.status.set_text,
-                          f"Installiere: {Path(path).name} …")
+                          _("Installing: {name} …").format(name=Path(path).name))
             try:
                 proc = subprocess.Popen(
                     [str(INSTALLER), path],
@@ -191,7 +206,8 @@ class InstallerWindow(Gtk.Window):
                     GLib.idle_add(self.append_log, line)
                 rc = proc.wait()
             except Exception as e:
-                GLib.idle_add(self.append_log, f"FEHLER: {e}\n")
+                GLib.idle_add(self.append_log,
+                              _("Error: {msg}").format(msg=e) + "\n")
                 rc = 1
             results.append((path, rc))
             GLib.idle_add(self._finish_one, path, rc)
@@ -210,17 +226,20 @@ class InstallerWindow(Gtk.Window):
         bad = len(results) - ok
         if bad:
             self.status.set_text(
-                f"Fertig: {ok} installiert, {bad} fehlgeschlagen (siehe Protokoll)."
+                _("Done: {ok} installed, {failed} failed (see log).").format(
+                    ok=ok, failed=bad)
             )
         else:
-            self.status.set_text(f"Fertig: {ok} AppImage(s) installiert.")
+            self.status.set_text(
+                _("Done: {ok} AppImage(s) installed.").format(ok=ok))
 
     def append_log(self, line):
         buf = self.log_view.get_buffer()
         end = buf.get_end_iter()
-        if "FEHLER" in line:
+        low = line.lower()
+        if "fehler" in low or "error" in low:
             buf.insert_with_tags(end, line, buf.get_tag_table().lookup("err"))
-        elif line.startswith("Installiert:"):
+        elif line.startswith(("Installiert:", "Installed:")):
             buf.insert_with_tags(end, line, buf.get_tag_table().lookup("ok"))
         else:
             buf.insert(end, line)
