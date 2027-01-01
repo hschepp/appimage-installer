@@ -1,24 +1,24 @@
 Architectures: all
 Codename: stable
 Components: main
-Date: Fri, 01 Jan 2027 18:54:51 +0000
+Date: Fri, 01 Jan 2027 18:55:20 +0000
 Description: AppImage Installer APT repository
 Label: appimage-installer
 Origin: appimage-installer
 Suite: stable
 MD5Sum:
- 8bcfee68dda755549e685e012f394400              780 Packages
- 92fcc5c5beaa620717e8bd50224bd2b8              545 Packages.gz
- c8a6c091cf75169d2185bd45de3ad53f              205 Release
+ a07c1b719fb24fb1b547b68ee5f3a96b              780 Packages
+ 5d04dd16ec4d669e79e8fa18e3790ca3              546 Packages.gz
+ cfc1c7e3c3f919e95fb588def6acb21d             1371 Release
 SHA1:
- 13354bbe9dfb342576ea7ede904e7ee6e970c6d7              780 Packages
- 4e86591d6dc90848c31c6fb9aafb612d95c9af24              545 Packages.gz
- 9c3c2db97eefbb77bf6417b5a679c06b493e5a18              205 Release
+ 4f2f41998379c4a101e385c0bca9c838fa1fe517              780 Packages
+ 936456c0992a504f4c710332d3df97f0fc1f6047              546 Packages.gz
+ 14194d3641fcc094d373ce0e5f59d92e3892c448             1371 Release
 SHA256:
- 44ef9fb6a0bac81b3d185ff9e2ae2d4698477e1d10eac20c104042791a39a814              780 Packages
- 0c516871292fb2c099692fd3f261f407ae515265e02c55d6e1a772ea51525ae4              545 Packages.gz
- 61a32a70697fa80a8eb53b830991529de92680c4675280401db3e6abb928a33d              205 Release
+ 133919ab9b99f46ded5ad1f30b8f22c10790dec4793216343c9f9d91e524b438              780 Packages
+ 8e52c8bfded33ecf9e082317cdff23a15cf35473a977885cf6385ae5b9096e60              546 Packages.gz
+ 580ef2f94178051d68cf15e5be61bd90b370bd3a384e7c9b5695b4623a92ba44             1371 Release
 SHA512:
- 6b74b77a0fb32dabc000ad6e8246598e8375e8bc761106de74665ffd2d319877efd3891021478525260437188920579b90d4593e156bce80699c0bbd74d60b09              780 Packages
- 9984fc3300a94cf46290cedb62b59fce1c459217d3d21f95402d1811d5507eace8e071ab0fcb8a3f593f9ceff80f2bf7e56e4b1fdcb2ecc39baa1cd90675f39b              545 Packages.gz
- 0ebec92436bc94aa2168ab88b9dfa7b39d9841d24a9ee323b10d8b15a2bff1cabe0f0453ddfe03e6582b04034a604be65300da76598bac2f8257c0edcb7aaa92              205 Release
+ 3a6e5104dc130aff6fe9c0cea8448d21120bd5d7b7b85e9a65982040d873d0895e9acb450f98693a12b7b6c381b20fc6722909942355299ad8cb269c883de556              780 Packages
+ 566252d0d6ca48d5e2fe10d6cb339f13bbfc0bb42977ee673f363e279d345354f65226eed643807a195cc25004b7e4c0851a834f01286fd1a03478991d912114              546 Packages.gz
+ 993ceddcb4ab8626b1968e499d85452e75999961feb2b6e1437f3b0fb698131d0159c6746165cb14ca12a3affb447deda68733ba453cf6694d6ccec12f5a196b             1371 Release
