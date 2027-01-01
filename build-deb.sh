@@ -5,7 +5,9 @@ set -e
 
 cd "$(dirname "${BASH_SOURCE[0]}")"
 PKG="appimage-installer"
-VERSION="${1:-1.0.1}"
+# Version kommt aus der zentralen VERSION-Datei (einzige Pflege-Stelle),
+# optional per Argument überschreibbar: ./build-deb.sh 1.0.3
+VERSION="${1:-$(tr -d '[:space:]' < VERSION)}"
 OUT="../${PKG}_${VERSION}_all.deb"
 
 STAGE="$(mktemp -d)/${PKG}_${VERSION}_all"
@@ -16,6 +18,7 @@ echo "Baue ${PKG} ${VERSION} nach $OUT ..."
 mkdir -p "$STAGE/DEBIAN" \
          "$STAGE/usr/bin" \
          "$STAGE/usr/lib/systemd/user" \
+         "$STAGE/usr/share/appimage-installer" \
          "$STAGE/usr/share/applications" \
          "$STAGE/usr/share/nemo/actions" \
          "$STAGE/usr/share/locale/de/LC_MESSAGES" \
@@ -40,8 +43,9 @@ install -m644 packaging/appimage-install.nemo_action "$STAGE/usr/share/nemo/acti
 install -m644 locale/de/LC_MESSAGES/appimage-installer.mo \
     "$STAGE/usr/share/locale/de/LC_MESSAGES/"
 
-# Dokumentation
+# Dokumentation + Versionsdatei (von CLI und GUI zur Laufzeit gelesen)
 install -m644 README.md README.de.md LICENSE "$STAGE/usr/share/doc/$PKG/"
+install -m644 VERSION "$STAGE/usr/share/appimage-installer/VERSION"
 
 # DEBIAN/control + postinst
 sed "s|@VERSION@|$VERSION|" packaging/control > "$STAGE/DEBIAN/control"

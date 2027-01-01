@@ -39,6 +39,22 @@ for _ld in (HOME / ".local" / "share" / "locale", _here.parent / "locale",
 _ = _trans.gettext
 
 
+def app_version():
+    """Version der laufenden Installation aus der VERSION-Datei.
+
+    Suchreihenfolge: Repo-Checkout (bin/../VERSION), dann systemweite
+    Installation (/usr/share/appimage-installer/VERSION bzw.
+    ~/.local/share/appimage-installer/VERSION bei install.sh).
+    """
+    for candidate in (_here.parent / "VERSION",
+                      _here.parent / "share" / "appimage-installer" / "VERSION"):
+        try:
+            return candidate.read_text(encoding="utf-8").strip()
+        except OSError:
+            continue
+    return _("unknown")
+
+
 def log(msg):
     print(msg, flush=True)
 
@@ -185,6 +201,9 @@ def install(src: Path):
 
 
 def main():
+    if len(sys.argv) == 2 and sys.argv[1] in ("--version", "-V"):
+        print(f"appimage-install {app_version()}")
+        return
     if len(sys.argv) < 2:
         fail(_("Usage: appimage-install <file.AppImage> [...]"))
     for arg in sys.argv[1:]:

@@ -31,6 +31,8 @@ Abhängigkeiten außer Python 3 + GTK 3.
   alles wird unter `~/.local/share/appimage-install.log` protokolliert
 - **Übersetzbare Oberfläche** (gettext): Englisch und Deutsch liegen bei;
   die Sprache folgt automatisch der Systemsprache
+- **Versionsanzeige**: Die GUI zeigt immer die Version der laufenden
+  Installation („Aktuelle Version: …"), die CLI über `--version`
 
 ## Voraussetzungen
 
@@ -74,6 +76,11 @@ systemctl --user enable --now appimage-inbox.path
 Für ein eigenes APT-Repository das `.deb` samt `Packages`-Index
 (`dpkg-scanpackages`) über HTTPS bereitstellen und unter „Systemquellen" in
 der Anwendungsverwaltung eintragen.
+
+Fertige Pakete liegen an den
+[GitHub-Releases](https://github.com/hschepp/appimage-installer/releases)
+als Anhang – dort das `.deb` herunterladen und mit
+`sudo apt install ./appimage-installer_<VERSION>_all.deb` installieren.
 
 ## Verwendung
 

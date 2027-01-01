@@ -15,6 +15,9 @@ install -Dm755 "$SRC/bin/appimage-install"       "$DEST_BIN/appimage-install"
 install -Dm755 "$SRC/bin/appimage-install-inbox" "$DEST_BIN/appimage-install-inbox"
 install -Dm755 "$SRC/bin/appimage-installer-gui" "$DEST_BIN/appimage-installer-gui"
 
+echo "Installing version file ..."
+install -Dm644 "$SRC/VERSION" "$HOME/.local/share/appimage-installer/VERSION"
+
 echo "Installing systemd user units to $DEST_SYSTEMD ..."
 install -Dm644 "$SRC/systemd/appimage-inbox.path"    "$DEST_SYSTEMD/appimage-inbox.path"
 install -Dm644 "$SRC/systemd/appimage-inbox.service" "$DEST_SYSTEMD/appimage-inbox.service"

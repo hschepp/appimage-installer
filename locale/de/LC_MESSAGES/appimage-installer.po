@@ -158,3 +158,11 @@ msgstr "Fertig: {ok} installiert, {failed} fehlgeschlagen (siehe Protokoll)."
 #, python-brace-format
 msgid "Done: {ok} AppImage(s) installed."
 msgstr "Fertig: {ok} AppImage(s) installiert."
+
+#: bin/appimage-installer-gui
+msgid "Current version: {version}"
+msgstr "Aktuelle Version: {version}"
+
+#: bin/appimage-install bin/appimage-installer-gui
+msgid "unknown"
+msgstr "unbekannt"

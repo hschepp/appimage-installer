@@ -15,6 +15,7 @@ systemctl --user daemon-reload
 rm -f "$HOME/.local/share/nemo/actions/appimage-install.nemo_action"
 rm -f "$HOME/.local/share/applications/appimage-installer.desktop"
 rm -f "$HOME/.local/share/locale"/*/LC_MESSAGES/appimage-installer.mo
+rm -f "$HOME/.local/share/appimage-installer/VERSION"
 update-desktop-database "$HOME/.local/share/applications" 2>/dev/null || true
 
 echo "Uninstallation complete."

@@ -42,6 +42,22 @@ for _ld in (HOME / ".local" / "share" / "locale", _here.parent / "locale",
 _ = _trans.gettext
 
 
+def app_version():
+    """Version der laufenden Installation aus der VERSION-Datei.
+
+    Suchreihenfolge: Repo-Checkout (bin/../VERSION), dann systemweite
+    Installation (/usr/share/appimage-installer/VERSION bzw.
+    ~/.local/share/appimage-installer/VERSION bei install.sh).
+    """
+    for candidate in (_here.parent / "VERSION",
+                      _here.parent / "share" / "appimage-installer" / "VERSION"):
+        try:
+            return candidate.read_text(encoding="utf-8").strip()
+        except OSError:
+            continue
+    return _("unknown")
+
+
 def is_appimage(path):
     return str(path).lower().endswith(".appimage")
 
@@ -125,9 +141,16 @@ class InstallerWindow(Gtk.Window):
         scroll_log.add(self.log_view)
         outer.pack_start(scroll_log, True, True, 0)
 
-        # --- Status line ---
+        # --- Status line + version display ---
+        bottom = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
         self.status = Gtk.Label(label=_("Ready."), xalign=0)
-        outer.pack_start(self.status, False, False, 0)
+        bottom.pack_start(self.status, True, True, 0)
+        version_label = Gtk.Label(
+            label=_("Current version: {version}").format(version=app_version()),
+            xalign=1)
+        version_label.get_style_context().add_class("dim-label")
+        bottom.pack_end(version_label, False, False, 0)
+        outer.pack_start(bottom, False, False, 0)
 
         self.show_all()
 
